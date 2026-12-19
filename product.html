@@ -1,0 +1,3120 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FAF9F1">
+<title>رو ماتشا</title>
+<link rel="icon" type="image/png" href="photo/image copy 26.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+
+@media (max-width: 600px) {
+
+  .product-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: calc(100% - 30px) !important;
+    gap: 16px !important;
+    padding: 0 !important;
+  }
+
+  .product-card > img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+  }
+
+  .product-info {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: none !important;
+    align-items: stretch !important;
+    padding: 0 !important;
+    text-align: right !important;
+  }
+
+  .product-info > * {
+    max-width: 100%;
+  }
+
+  .product-info > br {
+    display: none !important;
+  }
+
+}
+
+
+
+
+
+:root {
+  --cream: #FAF9F1;
+  --red: #5b0c11;
+  --sage: #858b68;
+  --line: rgba(133,139,104,.34);
+  --blue: rgb(147,191,216);
+}
+
+*,
+*::before,
+*::after {
+  font-family: 'Tajawal', sans-serif !important;
+  box-sizing: border-box;
+  font-weight: 300;
+}
+
+html[lang="ar"] body,
+html[lang="ar"] button,
+html[lang="ar"] input {
+  font-family: 'Tajawal', sans-serif;
+  font-style: normal;
+}
+
+html[lang="en"] body,
+html[lang="en"] button,
+html[lang="en"] input {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+}
+
+.number {
+  font-family: 'DM Sans', Arial, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+  font-variant-numeric: normal;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: #34372b;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-shell {
+  overflow: hidden;
+}
+
+.topline {
+  height: 9px;
+  background: repeating-linear-gradient(
+    90deg,
+    #d9e7e8 0 13px,
+    #f8f6ed 13px 27px
+  );
+}
+
+/* =====================================
+   PRODUCT BREADCRUMB
+===================================== */
+
+.product-breadcrumb {
+  width: calc(100% - 60px);
+  max-width: 1500px;
+  margin: 20px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  direction: rtl;
+  font-size: 17px;
+  color: #858b68;
+}
+
+.breadcrumb-home {
+  color: #858b68;
+  text-decoration: none;
+  transition: color .25s ease;
+  cursor: pointer;
+}
+
+.breadcrumb-home:hover,
+.breadcrumb-home:active,
+.breadcrumb-home:focus-visible {
+  color: #5b0c11;
+}
+
+.breadcrumb-separator {
+  color: #aaa;
+}
+
+.breadcrumb-current {
+  color: #858b68;
+}
+
+/* =====================================
+   PRODUCT
+===================================== */
+
+.product-card {
+  width: 100%;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0 30px;
+}
+
+.product-card > img {
+  width: 560px;
+  height: 550px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.product-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+  direction: rtl;
+}
+
+.product-info > p {
+  margin: 0 0 10px;
+  color: var(--red);
+  font-size: 19px;
+}
+
+/* =====================================
+   ADDITIONS
+===================================== */
+
+.img-info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.additions-title {
+  margin: 0 0 12px;
+  color: var(--red);
+  font-size: 18px;
+}
+
+.foam-row,
+.extra-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  direction: rtl;
+  gap: 5px;
+  cursor: pointer;
+  margin: 5px 0;
+}
+
+.foam-row img,
+.extra-option img {
+  width: 75px;
+  height: 50px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.foam-name {
+  font-size: 15px;
+  color: var(--red);
+  white-space: nowrap;
+}
+
+.foam-price {
+  margin-right: auto;
+  font-size: 14px;
+  color: var(--red);
+  white-space: nowrap;
+}
+
+.foam-option,
+.extra-option input {
+  width: 16px;
+  height: 16px;
+  accent-color: #640e12;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* =====================================
+   POWDER PRODUCT INFORMATION
+===================================== */
+
+.powder-info {
+  display: none;
+  width: 100%;
+  margin-top: 12px;
+  color: #34372b;
+  text-align: right;
+  direction: rtl;
+}
+
+body.powder-product-page .powder-info {
+  display: block;
+}
+
+.powder-info-title {
+  color: var(--red);
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0 0 9px;
+  line-height: 1.7;
+}
+
+.powder-info-line {
+  margin: 0 0 7px;
+  color: #34372b;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.powder-features-title {
+  display: block;
+  margin: 13px 0 5px;
+  color: var(--red);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.powder-features {
+  margin: 0;
+  padding-right: 22px;
+  color: #34372b;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.powder-features li {
+  padding-right: 2px;
+  margin-bottom: 5px;
+}
+
+/* =====================================
+   COMBO PRODUCTS
+   معلومات الكومبو
+===================================== */
+
+.combo-biscuit-info {
+  display: none;
+  color: var(--red);
+  font-size: 19px;
+  margin: 0 0 10px !important;
+  line-height: 1.6;
+}
+
+body.combo-product-page .combo-biscuit-info {
+  display: block;
+}
+
+body.combo-product-page .img-info,
+body.combo-product-page .product-info > br {
+  display: none !important;
+}
+
+/* =====================================
+   TOTAL
+===================================== */
+
+.total-price {
+  direction: rtl;
+  text-align: right;
+  width: 100%;
+  margin-top: 20px;
+  padding-top: 15px;
+  color: var(--red);
+  font-size: 19px;
+  border: 0;
+}
+
+#totalPrice {
+  font-size: 19px;
+  font-weight: 300;
+}
+
+/* =====================================
+   PURCHASE
+===================================== */
+
+.purchase-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  direction: ltr;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.add-cart-btn {
+  flex: 1;
+  min-width: 0;
+  height: 60px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--blue);
+  color: white;
+  font-size: 21px;
+  font-weight: 500;
+  transition: background .25s ease, transform .25s ease;
+}
+
+.add-cart-btn:hover {
+  background: #82b4d0;
+}
+
+.add-cart-btn:active {
+  transform: scale(.98);
+}
+
+.quantity-control {
+  width: 150px;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  direction: ltr;
+  border: 1px solid #aaa;
+  border-radius: 12px;
+  background: white;
+}
+
+.quantity-control button {
+  width: 32px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: #640e12;
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+}
+
+.quantity-number {
+  min-width: 20px;
+  text-align: center;
+  color: var(--red);
+  font-size: 18px;
+}
+
+.cart-message {
+  width: 100%;
+  text-align: center;
+  color: var(--red);
+  font-size: 15px;
+  margin-top: 15px;
+  min-height: 22px;
+}
+
+/* =====================================
+   SUCCESS NOTIFICATION
+===================================== */
+
+.success-toast {
+  position: fixed;
+  top: 25px;
+  left: 50%;
+  transform: translate(-50%,-15px);
+  z-index: 20000;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: #ffffff;
+  border-radius: 40px;
+  box-shadow: 0 5px 25px rgba(0,0,0,.12);
+  direction: rtl;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .35s ease,
+              transform .35s ease,
+              visibility .35s ease;
+}
+
+.success-toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%,0);
+}
+
+.success-toast-icon {
+  width: 29px;
+  height: 29px;
+  min-width: 29px;
+  border-radius: 50%;
+  background: #279b61;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.success-toast-text {
+  color: #34372b;
+  font-family: 'Tajawal', sans-serif !important;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* =====================================
+   PRODUCT DESCRIPTION
+===================================== */
+
+.title-card {
+  margin-right: 50px;
+}
+
+/* =====================================
+   POWDER RECIPE AND FAQ
+===================================== */
+
+.powder-guide-section {
+  display: none;
+  width: calc(100% - 60px);
+  max-width: 1500px;
+  margin: 45px auto 35px;
+  direction: rtl;
+  text-align: right;
+  color: #34372b;
+}
+
+body.powder-product-page .powder-guide-section {
+  display: block;
+}
+
+.powder-guide-block {
+  width: 100%;
+  margin-bottom: 32px;
+}
+
+.powder-guide-title {
+  color: var(--red);
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.6;
+  margin: 0 0 17px;
+}
+
+.powder-guide-list {
+  margin: 0;
+  padding-right: 25px;
+  color: #34372b;
+  font-size: 18px;
+  line-height: 2;
+}
+
+.powder-guide-list li {
+  padding-right: 3px;
+  margin-bottom: 5px;
+}
+
+.powder-syrup-note {
+  margin: 13px 0;
+  color: var(--red);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+.powder-faq-title {
+  color: var(--red);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.7;
+  margin: 0 0 20px;
+}
+
+.powder-faq-item {
+  margin-bottom: 20px;
+}
+
+.powder-faq-question {
+  color: var(--red);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.8;
+  margin: 0 0 6px;
+}
+
+.powder-faq-answer {
+  color: #34372b;
+  font-size: 17px;
+  line-height: 2;
+  margin: 0;
+}
+
+.powder-storage-title {
+  color: var(--red);
+  font-size: 21px;
+  font-weight: 500;
+  margin: 25px 0 8px;
+}
+
+.powder-storage-text {
+  color: #34372b;
+  font-size: 17px;
+  line-height: 2;
+  margin: 0;
+}
+
+/* =====================================
+   REVIEWS SECTION
+===================================== */
+
+.reviews-section {
+  width: calc(100% - 60px);
+  max-width: 1500px;
+  margin: 35px auto 70px;
+  direction: rtl;
+  color: #34372b;
+}
+
+.reviews-layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 35px;
+  align-items: start;
+}
+
+.reviews-summary {
+  text-align: right;
+  min-width: 0;
+}
+
+.reviews-summary.no-reviews h2,
+.reviews-summary.no-reviews .rating-head,
+.reviews-summary.no-reviews .reviews-count,
+.reviews-summary.no-reviews .rating-breakdown {
+  display: none !important;
+}
+
+.reviews-summary h2 {
+  font-size: 27px;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.rating-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  direction: rtl;
+  justify-content: flex-start;
+}
+
+.rating-score {
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 43px;
+  font-weight: 300 !important;
+  color: #222;
+  line-height: 1;
+}
+
+.rating-stars {
+  color: #d9aa00;
+  font-size: 27px;
+  letter-spacing: -2px;
+  white-space: nowrap;
+}
+
+.reviews-count {
+  color: #999;
+  font-size: 17px;
+  margin: 12px 0 25px;
+}
+
+/* DISTRIBUTION */
+
+.rating-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 9px;
+  direction: ltr;
+  margin: 12px 0;
+  font-family: 'DM Sans', sans-serif !important;
+}
+
+.rating-count {
+  color: #222;
+  font-size: 16px;
+  font-weight: 300 !important;
+  text-align: center;
+}
+
+.rating-bar {
+  height: 9px;
+  background: #e2e0d8;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.rating-fill {
+  width: 0%;
+  height: 100%;
+  background: #79c9e5;
+  border-radius: 20px;
+  transition: width .4s ease;
+}
+
+.rating-star {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: row;
+  gap: 5px;
+  direction: ltr;
+  white-space: nowrap;
+}
+
+.rating-star-num {
+  color: #222;
+  font-size: 15px;
+  font-weight: 300 !important;
+}
+
+.rating-star-symbol {
+  color: #d9aa00;
+  font-size: 19px;
+}
+
+/* ADD REVIEW BUTTON */
+
+.review-add {
+  width: 100%;
+  height: 57px;
+  margin-top: 27px;
+  border: 1px solid var(--blue);
+  background: transparent;
+  color: var(--blue);
+  border-radius: 13px;
+  font-size: 20px;
+  transition: .3s;
+}
+
+.review-add:hover {
+  background: var(--blue);
+  color: white;
+}
+
+/* REVIEW CARDS */
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.reviews-empty {
+  width: 100%;
+  min-height: 140px;
+  margin: 0;
+  padding: 35px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #deddd5;
+  border-radius: 11px;
+  color: #858b68;
+  font-size: 20px;
+  text-align: center;
+}
+
+.reviews-empty[hidden] {
+  display: none !important;
+}
+
+.review-card {
+  width: 100%;
+  min-height: 140px;
+  padding: 20px 24px;
+  border: 1px solid #deddd5;
+  border-radius: 11px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  direction: rtl;
+}
+
+.review-avatar {
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  border: 1px solid #deddd5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sage);
+  font-size: 25px;
+}
+
+.review-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.review-stars {
+  color: #d9aa00;
+  font-size: 19px;
+  letter-spacing: -2px;
+  margin-bottom: 7px;
+  direction: ltr;
+  text-align: right;
+}
+
+.review-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.review-name {
+  font-weight: 500;
+  color: #222;
+}
+
+.review-date {
+  color: #777;
+  font-size: 17px;
+}
+
+.review-text {
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 0;
+  color: #292929;
+  overflow-wrap: anywhere;
+}
+
+/* REVIEW IMAGE */
+
+.review-attached-image {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+/* =====================================
+   REVIEW MODAL
+===================================== */
+
+.review-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30000;
+  background: rgba(35, 35, 28, .42);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  direction: rtl;
+}
+
+.review-modal.show {
+  display: flex;
+}
+
+.review-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  max-height: 90vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 35px 28px 25px;
+  background: #FAF9F1;
+  border: 1px solid rgba(133,139,104,.3);
+  border-radius: 20px;
+  box-shadow: 0 15px 50px rgba(0,0,0,.15);
+}
+
+.review-modal-card::-webkit-scrollbar {
+  display: none;
+}
+
+.review-modal-card h2 {
+  margin: 0 0 7px;
+  color: var(--red);
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.review-modal-subtitle {
+  color: #858b68;
+  font-size: 15px;
+  margin: 0 0 23px;
+}
+
+.review-modal-close {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  width: 35px;
+  height: 35px;
+  border: 0;
+  border-radius: 50%;
+  background: #eeeadd;
+  color: #5b0c11;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.review-form-label {
+  display: block;
+  margin: 15px 0 7px;
+  color: #34372b;
+  font-size: 16px;
+}
+
+.review-modal-card input,
+.review-modal-card textarea {
+  width: 100%;
+  border: 1px solid rgba(133,139,104,.4);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fffdf7;
+  color: #34372b;
+  font-size: 16px;
+  outline: none;
+  font-family: 'Tajawal', sans-serif !important;
+}
+
+.review-modal-card input:focus,
+.review-modal-card textarea:focus {
+  border-color: var(--blue);
+}
+
+.review-modal-card textarea {
+  resize: vertical;
+  min-height: 105px;
+}
+
+/* IMAGE UPLOAD */
+
+.review-upload {
+  width: 100%;
+  margin-top: 17px;
+}
+
+.review-image-input {
+  display: none !important;
+}
+
+.review-upload-box {
+  width: 100%;
+  min-height: 130px;
+  padding: 18px 12px;
+  border: 1.5px dashed rgba(147,191,216,.9);
+  border-radius: 14px;
+  background: #FAF9F1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: background .25s ease, border-color .25s ease;
+}
+
+.review-upload-box:hover {
+  background: #f5f4eb;
+  border-color: #82b4d0;
+}
+
+.review-upload-box svg {
+  width: 28px;
+  height: 28px;
+  color: #699fbd;
+  flex-shrink: 0;
+}
+
+.review-upload-box strong {
+  color: #34372b;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.review-upload-box span {
+  color: #858b68;
+  font-size: 14px;
+}
+
+.review-image-preview-wrap {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid rgba(133,139,104,.25);
+  border-radius: 12px;
+  background: #fffdf7;
+  text-align: center;
+}
+
+.review-image-preview-wrap[hidden] {
+  display: none !important;
+}
+
+.review-image-preview {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 190px;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+.review-image-remove {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 12px;
+  border: 0;
+  background: transparent;
+  color: #8f171d;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.review-image-remove:hover {
+  color: #741218;
+}
+
+/* STAR PICKER */
+
+.review-star-picker {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  direction: rtl;
+  flex-direction: row;
+  margin: 8px 0 15px;
+}
+
+.review-star-choice {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #c9c6b9;
+  font-size: 36px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.review-star-choice.active {
+  color: #d9aa00;
+}
+
+/* SUBMIT */
+
+.review-submit {
+  display: block;
+  width: 100%;
+  height: 60px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--blue);
+  color: white;
+  font-size: 19px;
+  font-weight: 600;
+  transition: background .25s ease;
+}
+
+.review-submit:hover {
+  background: #82b4d0;
+}
+
+.review-submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.review-form-message {
+  min-height: 22px;
+  margin: 10px 0 0;
+  color: #858b68;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media(max-width:760px) {
+  header {
+    width: calc(100% - 30px);
+    height: 76px;
+  }
+
+  .wordmark {
+    font-size: 20px;
+    letter-spacing: .12em;
+  }
+
+  nav {
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 10px;
+  }
+
+  .language {
+    padding: 8px;
+  }
+
+  .product-card {
+    width: calc(100% - 30px);
+    gap: 0;
+    margin: 35px auto;
+    padding: 0;
+  }
+
+  .product-card > img {
+    width: 48%;
+    height: 260px;
+    object-fit: cover;
+  }
+
+  .product-info {
+    padding-top: 8px;
+  }
+
+  .product-info > p {
+    font-size: 15px;
+  }
+
+  .foam-row img,
+  .extra-option img {
+    width: 65px;
+    height: 45px;
+  }
+
+  .foam-name {
+    font-size: 13px;
+  }
+
+  .foam-price {
+    font-size: 12px;
+  }
+
+  .total-price,
+  #totalPrice {
+    font-size: 16px;
+  }
+
+  .purchase-row {
+    gap: 7px;
+  }
+
+  .add-cart-btn {
+    height: 52px;
+    font-size: 15px;
+  }
+
+  .quantity-control {
+    width: 105px;
+    height: 50px;
+  }
+
+  .quantity-control button {
+    width: 30px;
+    font-size: 21px;
+  }
+}
+
+@media(max-width:480px) {
+  .success-toast {
+    top: 16px;
+    padding: 10px 15px;
+    gap: 8px;
+  }
+
+  .success-toast-text {
+    font-size: 13px;
+  }
+}
+
+@media(max-width:390px) {
+  .product-card > img {
+    height: 230px;
+  }
+
+  .product-info > p {
+    font-size: 13px;
+  }
+
+  .foam-row img,
+  .extra-option img {
+    width: 53px;
+    height: 40px;
+  }
+
+  .foam-name,
+  .foam-price {
+    font-size: 11px;
+  }
+
+  nav {
+    gap: 5px;
+  }
+
+  nav a {
+    font-size: 9px;
+  }
+
+  .quantity-control {
+    width: 88px;
+  }
+
+  .quantity-control button {
+    width: 25px;
+  }
+
+  .add-cart-btn {
+    font-size: 13px;
+  }
+}
+
+/* MOBILE PRODUCT */
+
+@media(max-width:600px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .product-breadcrumb {
+    width: calc(100% - 28px);
+    margin-top: 12px;
+    font-size: 15px;
+  }
+
+  .product-card {
+    width: calc(100% - 28px);
+    max-width: 100%;
+    margin: 25px auto;
+    padding: 0;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .product-card > img {
+    width: 48%;
+    max-width: 48%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .product-info {
+    flex: 1;
+    width: 52%;
+    min-width: 0;
+    padding-top: 4px;
+  }
+
+  .product-info > p {
+    font-size: clamp(13px,3.6vw,16px);
+    line-height: 1.6;
+    margin-bottom: 7px;
+  }
+
+  .img-info {
+    width: 100%;
+  }
+
+  .additions-title {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .foam-row,
+  .extra-option {
+    width: 100%;
+    min-width: 0;
+    gap: 3px;
+    margin: 4px 0;
+  }
+
+  .foam-row img,
+  .extra-option img {
+    width: clamp(43px,14vw,65px);
+    height: clamp(38px,12vw,48px);
+  }
+
+  .foam-name {
+    font-size: clamp(10px,2.8vw,13px);
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  .foam-price {
+    font-size: clamp(9px,2.5vw,12px);
+    white-space: nowrap;
+  }
+
+  .foam-option,
+  .extra-option input {
+    width: 14px;
+    height: 14px;
+  }
+
+  .total-price {
+    margin-top: 13px;
+    padding-top: 10px;
+    font-size: 15px;
+  }
+
+  #totalPrice {
+    font-size: 15px;
+  }
+
+  .purchase-row {
+    width: 100%;
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .add-cart-btn {
+    min-width: 0;
+    height: 45px;
+    font-size: clamp(12px,3.2vw,15px);
+    border-radius: 9px;
+  }
+
+  .quantity-control {
+    width: clamp(78px,25vw,105px);
+    height: 45px;
+    border-radius: 9px;
+  }
+
+  .quantity-control button {
+    width: 25px;
+    font-size: 18px;
+  }
+
+  .quantity-number {
+    min-width: 15px;
+    font-size: 15px;
+  }
+
+  .cart-message {
+    font-size: 12px;
+    margin-top: 10px;
+  }
+
+  /* بودرة الماتشا */
+
+  .powder-info {
+    margin-top: 8px;
+  }
+
+  .powder-info-title {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .powder-info-line {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .powder-features-title {
+    font-size: 15px;
+    margin-top: 10px;
+  }
+
+  .powder-features {
+    font-size: 12px;
+    line-height: 1.7;
+    padding-right: 17px;
+  }
+
+  .powder-guide-section {
+    width: calc(100% - 28px);
+    margin: 30px auto 25px;
+  }
+
+  .powder-guide-block {
+    margin-bottom: 25px;
+  }
+
+  .powder-guide-title {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .powder-guide-list {
+    font-size: 15px;
+    line-height: 1.9;
+    padding-right: 21px;
+  }
+
+  .powder-syrup-note {
+    font-size: 16px;
+  }
+
+  .powder-faq-title {
+    font-size: 21px;
+  }
+
+  .powder-faq-question {
+    font-size: 17px;
+  }
+
+  .powder-faq-answer,
+  .powder-storage-text {
+    font-size: 15px;
+  }
+
+  .powder-storage-title {
+    font-size: 19px;
+  }
+
+  /* الكومبو */
+
+  .combo-biscuit-info {
+    font-size: clamp(12px,3.4vw,15px);
+    line-height: 1.6;
+    margin-bottom: 7px !important;
+  }
+}
+
+@media(max-width:350px) {
+  .product-card {
+    width: calc(100% - 20px);
+    gap: 8px;
+  }
+
+  .product-card > img {
+    width: 45%;
+    max-width: 45%;
+  }
+
+  .product-info {
+    width: 55%;
+  }
+
+  .foam-row img,
+  .extra-option img {
+    width: 39px;
+    height: 36px;
+  }
+
+  .foam-name {
+    font-size: 10px;
+  }
+
+  .foam-price {
+    font-size: 9px;
+  }
+
+  .quantity-control {
+    width: 72px;
+  }
+
+  .quantity-control button {
+    width: 20px;
+    font-size: 16px;
+  }
+
+  .add-cart-btn {
+    font-size: 11px;
+  }
+}
+
+/* REVIEWS MOBILE */
+
+@media(max-width:760px) {
+  .reviews-section {
+    width: calc(100% - 28px);
+    margin: 25px auto 45px;
+  }
+
+  .reviews-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .reviews-list {
+    order: 1;
+    width: 100%;
+  }
+
+  .reviews-summary {
+    order: 2;
+    width: 100%;
+  }
+
+  .reviews-summary h2 {
+    font-size: 23px;
+  }
+
+  .rating-score {
+    font-size: 36px;
+  }
+
+  .rating-stars {
+    font-size: 23px;
+  }
+
+  .review-card {
+    min-height: 115px;
+    padding: 15px 12px;
+    gap: 12px;
+  }
+
+  .review-avatar {
+    width: 53px;
+    height: 53px;
+    min-width: 53px;
+    font-size: 19px;
+  }
+
+  .review-stars {
+    font-size: 16px;
+  }
+
+  .review-meta {
+    font-size: 15px;
+    gap: 8px;
+  }
+
+  .review-date {
+    font-size: 13px;
+  }
+
+  .review-text {
+    font-size: 14px;
+  }
+
+  .review-attached-image {
+    width: 130px;
+    max-height: 150px;
+  }
+
+  .review-add {
+    height: 50px;
+    font-size: 17px;
+  }
+
+  .reviews-empty {
+    min-height: 110px;
+    font-size: 17px;
+  }
+
+  .review-modal-card {
+    padding: 32px 20px 22px;
+  }
+
+  .review-upload-box {
+    min-height: 130px;
+  }
+
+  .review-upload-box strong {
+    font-size: 17px;
+  }
+
+  .review-upload-box span {
+    font-size: 13px;
+  }
+
+  .review-submit {
+    height: 60px;
+  }
+}
+
+/* =====================================
+   POWDER PRODUCT ONLY
+===================================== */
+
+body.powder-product-page .img-info,
+body.powder-product-page .product-info > br {
+  display: none !important;
+}
+
+body.powder-product-page .product-info {
+  gap: 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<br><br>
+
+<!-- BREADCRUMB -->
+
+<div class="product-breadcrumb">
+  <a href="index.html" class="breadcrumb-home">الرئيسية</a>
+  <span class="breadcrumb-separator">&gt;</span>
+  <span class="breadcrumb-current" id="breadcrumbProduct">ماتشا</span>
+</div>
+
+<!-- PRODUCT -->
+
+<div class="product-card">
+
+  <img id="productImage" src="" alt="Matcha">
+
+  <div class="product-info">
+
+    <p id="productName"></p>
+
+    <!-- يظهر في كومبو الفانيلا والكلاسيك فقط -->
+
+    <p class="combo-biscuit-info">
+      6 حبات بسكويت
+    </p>
+
+    <p id="productPrice"></p>
+
+    <!-- POWDER INFORMATION -->
+
+    <div class="powder-info">
+
+      <h2 class="powder-info-title">
+        درجة الماتشا: احتفالية فاخرة إمبراطورية
+      </h2>
+
+      <p class="powder-info-line">
+        الحجم: 50 جرام
+      </p>
+
+      <strong class="powder-features-title">
+        مميزاتها:
+      </strong>
+
+      <ol class="powder-features">
+
+        <li>
+          تتميز بمرارة منخفضة وحلاوة طبيعية ناعمة وقوام كريمي مخملي.
+        </li>
+
+        <li>
+          مقطوفة بعناية في بداية فصل الربيع.
+        </li>
+
+        <li>
+          تكفي حتى 22 كوبًا من اللذة الخالصة في عبوة واحدة بحجم 50 جرام.
+        </li>
+
+      </ol>
+
+    </div>
+
+    <br>
+
+    <div class="img-info">
+
+      <p class="additions-title">الإضافات</p>
+
+      <label class="foam-row">
+        <input type="radio" name="foam" class="foam-option" value="فوم مانجو" data-price="3">
+        <img src="photo/image copy 17.png" alt="فوم مانجو">
+        <span class="foam-name">فوم مانجو</span>
+        <span class="foam-price">+3 ريال</span>
+      </label>
+
+      <label class="foam-row">
+        <input type="radio" name="foam" class="foam-option" value="فوم توت أزرق" data-price="3">
+        <img src="photo/image copy 18.png" alt="فوم توت أزرق">
+        <span class="foam-name">فوم توت أزرق</span>
+        <span class="foam-price">+3 ريال</span>
+      </label>
+
+      <label class="foam-row">
+        <input type="radio" name="foam" class="foam-option" value="فوم الفانيلا" data-price="3">
+        <img src="photo/image copy 19.png" alt="فوم الفانيلا">
+        <span class="foam-name">فوم الفانيلا</span>
+        <span class="foam-price">+3 ريال</span>
+      </label>
+
+      <label class="foam-row">
+        <input type="radio" name="foam" class="foam-option" value="فوم الفراولة" data-price="3">
+        <img src="photo/image copy 20.png" alt="فوم الفراولة">
+        <span class="foam-name">فوم الفراولة</span>
+        <span class="foam-price">+3 ريال</span>
+      </label>
+
+    </div>
+
+    <br>
+
+    <div class="img-info">
+
+      <label class="extra-option">
+        <input type="checkbox" id="vanillaSyrup" data-price="1">
+        <img src="photo/image copy 21.png" alt="سيروب فانيلا">
+        <span class="foam-name">سيروب فانيلا</span>
+        <span class="foam-price">+1 ريال</span>
+      </label>
+
+      <label class="extra-option">
+        <input type="checkbox" id="doubleShot" data-price="3">
+        <img src="photo/image copy 22.png" alt="ماتشا دبل شوت">
+        <span class="foam-name">ماتشا دبل شوت</span>
+        <span class="foam-price">+3 ريال</span>
+      </label>
+
+    </div>
+
+    <div class="total-price">
+      الإجمالي:
+      <span id="totalPrice">24</span>
+      ريال
+    </div>
+
+    <div class="purchase-row">
+
+      <button class="add-cart-btn" id="addToCart" type="button">
+        أضف إلى السلة
+      </button>
+
+      <div class="quantity-control">
+        <button type="button" id="decreaseQty">−</button>
+        <span class="quantity-number" id="quantityValue">1</span>
+        <button type="button" id="increaseQty">+</button>
+      </div>
+
+    </div>
+
+    <div class="cart-message" id="cartMessage"></div>
+
+  </div>
+</div>
+
+<!-- PRODUCT DESCRIPTION -->
+
+<div class="title-card">
+
+  <h1>وصف المنتج</h1>
+
+  <h2>رو ماتشا – تجربة من عالم آخر</h2>
+
+  <h4>
+    استمتعي بتجربة ماتشا استثنائية تجمع بين النكهة الغنية والجودة المميزة،
+    <br>
+    مع لمسة من الفخامة في كل رشفة. اختيرت بعناية لتمنحك مذاقًا رائعًا وتجربة لا تُنسى.
+  </h4>
+
+  <h2>نكهة غنية وقوام ناعم</h2>
+
+  <h4>
+    استمتعي بمذاق الماتشا المميز مع قوام ناعم ومتجانس، ونكهة متوازنة
+    <br>
+    تجمع بين الطابع العشبي اللطيف والانتعاش، مع لون أخضر جذاب يضفي جمالًا خاصًا على كل كوب
+  </h4>
+
+  <h2>لحظاتك تستحق التميز</h2>
+
+  <h4>
+    سواء كانت بداية يومك أو لحظة استرخائك المفضلة، رو ماتشا تجعل كل لحظة أكثر جمالًا.
+  </h4>
+
+</div>
+
+<!-- POWDER RECIPE AND FAQ -->
+
+<section class="powder-guide-section">
+
+  <div class="powder-guide-block">
+
+    <h2 class="powder-guide-title">
+      الوصفة الذهبية
+    </h2>
+
+    <ol class="powder-guide-list">
+
+      <li>
+        أضف 4 جرام من الماتشا إلى 35 مل من الماء.
+      </li>
+
+      <li>
+        اخفق الماتشا جيدًا حتى تتجانس وتتكون رغوة ناعمة.
+      </li>
+
+      <li>
+        أضف 115 مل من الحليب المفضل لديك.
+      </li>
+
+    </ol>
+
+    <p class="powder-syrup-note">
+      أضف 10 مل من السيروب.
+    </p>
+
+    <ol class="powder-guide-list" start="4">
+
+      <li>
+        أضف الثلج حسب الرغبة واستمتع بمذاقك المفضل.
+      </li>
+
+    </ol>
+
+  </div>
+
+  <div class="powder-guide-block">
+
+    <h2 class="powder-faq-title">
+      إجابات على أبرز الأسئلة الشائعة لعملائنا:
+    </h2>
+
+    <div class="powder-faq-item">
+
+      <h3 class="powder-faq-question">
+        ما هي الماتشا؟
+      </h3>
+
+      <p class="powder-faq-answer">
+        الماتشا هي نوع من الشاي الأخضر الياباني، يتميز بأنه يُطحن إلى مسحوق ناعم من أوراق الشاي الأخضر، ويُستخدم لتحضير مشروب غني بالنكهة واللون الأخضر المميز.
+      </p>
+
+    </div>
+
+    <div class="powder-faq-item">
+
+      <h3 class="powder-faq-question">
+        هل الماتشا هي نفسها الشاي الأخضر؟
+      </h3>
+
+      <p class="powder-faq-answer">
+        ليس تمامًا، فعلى الرغم من أن كليهما يأتي من نبات الشاي نفسه، إلا أن طريقة تحضيرهما تختلف. الماتشا عبارة عن أوراق شاي أخضر مطحونة إلى مسحوق ناعم يتم استهلاكه بالكامل، بينما الشاي الأخضر العادي يُحضّر عن طريق نقع الأوراق في الماء الساخن ثم إزالتها.
+      </p>
+
+    </div>
+
+    <div class="powder-faq-item">
+
+      <h3 class="powder-storage-title">
+        طريقة الحفظ:
+      </h3>
+
+      <p class="powder-storage-text">
+        يُحفظ في مكان بارد وجاف، بعيدًا عن أشعة الشمس المباشرة والرطوبة، مع إحكام إغلاق العبوة بعد كل استخدام للحفاظ على جودة الماتشا ونكهتها.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- REVIEWS -->
+
+<section class="reviews-section" id="reviews">
+
+  <div class="reviews-layout">
+
+    <aside class="reviews-summary no-reviews">
+
+      <h2>إجمالي التقييمات</h2>
+
+      <div class="rating-head">
+        <strong class="rating-score" id="averageRating">0.0</strong>
+        <span class="rating-stars" id="averageStars">★★★★★</span>
+      </div>
+
+      <p class="reviews-count" id="reviewsCount">
+        بناءً على (0 تقييمات)
+      </p>
+
+      <div class="rating-breakdown">
+
+        <div class="rating-row" data-rating-row="5">
+          <span class="rating-count">0</span>
+          <div class="rating-bar"><div class="rating-fill"></div></div>
+          <span class="rating-star">
+            <span class="rating-star-num">5</span>
+            <span class="rating-star-symbol">★</span>
+          </span>
+        </div>
+
+        <div class="rating-row" data-rating-row="4">
+          <span class="rating-count">0</span>
+          <div class="rating-bar"><div class="rating-fill"></div></div>
+          <span class="rating-star">
+            <span class="rating-star-num">4</span>
+            <span class="rating-star-symbol">★</span>
+          </span>
+        </div>
+
+        <div class="rating-row" data-rating-row="3">
+          <span class="rating-count">0</span>
+          <div class="rating-bar"><div class="rating-fill"></div></div>
+          <span class="rating-star">
+            <span class="rating-star-num">3</span>
+            <span class="rating-star-symbol">★</span>
+          </span>
+        </div>
+
+        <div class="rating-row" data-rating-row="2">
+          <span class="rating-count">0</span>
+          <div class="rating-bar"><div class="rating-fill"></div></div>
+          <span class="rating-star">
+            <span class="rating-star-num">2</span>
+            <span class="rating-star-symbol">★</span>
+          </span>
+        </div>
+
+        <div class="rating-row" data-rating-row="1">
+          <span class="rating-count">0</span>
+          <div class="rating-bar"><div class="rating-fill"></div></div>
+          <span class="rating-star">
+            <span class="rating-star-num">1</span>
+            <span class="rating-star-symbol">★</span>
+          </span>
+        </div>
+
+      </div>
+
+      <button class="review-add" id="openReviewModal" type="button">
+        أضف تقييمًا
+      </button>
+
+    </aside>
+
+    <div class="reviews-list" id="reviewsList">
+
+      <p class="reviews-empty" id="reviewsEmpty">
+        لم يتم التقييم بعد
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- REVIEW MODAL -->
+
+<div class="review-modal" id="reviewModal" aria-hidden="true">
+
+  <div class="review-modal-card"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="reviewModalTitle">
+
+    <button class="review-modal-close"
+            id="closeReviewModal"
+            type="button"
+            aria-label="إغلاق">×</button>
+
+    <h2 id="reviewModalTitle">أضيفي تقييمك</h2>
+
+    <p class="review-modal-subtitle">
+      يسعدنا معرفة رأيك في تجربتك مع رو ماتشا
+    </p>
+
+    <form id="reviewForm">
+
+      <label class="review-form-label" for="reviewName">
+        الاسم
+      </label>
+
+      <input
+        id="reviewName"
+        type="text"
+        maxlength="60"
+        placeholder="اكتبي اسمك"
+        required
+      >
+
+      <label class="review-form-label">
+        تقييمك
+      </label>
+
+      <div class="review-star-picker" id="reviewStarPicker">
+
+        <button type="button" class="review-star-choice" data-rating="1" aria-label="نجمة واحدة" aria-pressed="false">☆</button>
+        <button type="button" class="review-star-choice" data-rating="2" aria-label="نجمتان" aria-pressed="false">☆</button>
+        <button type="button" class="review-star-choice" data-rating="3" aria-label="ثلاث نجوم" aria-pressed="false">☆</button>
+        <button type="button" class="review-star-choice" data-rating="4" aria-label="أربع نجوم" aria-pressed="false">☆</button>
+        <button type="button" class="review-star-choice" data-rating="5" aria-label="خمس نجوم" aria-pressed="false">☆</button>
+
+      </div>
+
+      <label class="review-form-label" for="reviewComment">
+        تعليقك
+      </label>
+
+      <textarea
+        id="reviewComment"
+        maxlength="1000"
+        rows="4"
+        placeholder="اكتبي تجربتك معنا..."
+        required
+      ></textarea>
+
+      <div class="review-upload">
+
+        <input
+          type="file"
+          id="reviewImage"
+          accept="image/jpeg,image/png,image/webp"
+          class="review-image-input"
+        >
+
+        <label for="reviewImage" class="review-upload-box">
+
+          <svg viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round"
+               aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="M21 15l-5-5L5 21"/>
+            <path d="M19 2v6M16 5h6"/>
+          </svg>
+
+          <strong>إضافة صورة (اختياري)</strong>
+          <span>يمكنك إرفاق صورة لتجربتك</span>
+
+        </label>
+
+        <div
+          id="reviewImagePreviewWrap"
+          class="review-image-preview-wrap"
+          hidden
+        >
+          <img
+            id="reviewImagePreview"
+            class="review-image-preview"
+            alt="معاينة الصورة"
+          >
+
+          <button
+            type="button"
+            class="review-image-remove"
+            id="removeReviewImage"
+          >
+            إزالة الصورة
+          </button>
+        </div>
+
+      </div>
+
+      <button class="review-submit" id="submitReview" type="submit">
+        إرسال التقييم
+      </button>
+
+      <p class="review-form-message"
+         id="reviewFormMessage"
+         role="status"
+         aria-live="polite"></p>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+/* =====================================
+   ALL PRODUCTS
+===================================== */
+
+const products = {
+
+  vanilla: {
+    id: "vanilla",
+    name: "ماتشا فانيلا",
+    price: 18,
+    image: "photo/image.png"
+  },
+
+  classic: {
+    id: "classic",
+    name: "ماتشا كلاسيك",
+    price: 16,
+    image: "photo/image copy.png"
+  },
+
+  birthday: {
+    id: "birthday",
+    name: "ماتشا عيد الميلاد",
+    price: 24,
+    image: "photo/image copy 2.png"
+  },
+
+  graduation: {
+    id: "graduation",
+    name: "ماتشا التخرج",
+    price: 25,
+    image: "photo/image copy 3.png"
+  },
+
+  mango: {
+    id: "mango",
+    name: "ماتشا مانجو",
+    price: 19,
+    image: "photo/image copy 4.png"
+  },
+
+  strawberry: {
+    id: "strawberry",
+    name: "ماتشا فراولة",
+    price: 18,
+    image: "photo/image copy 5.png"
+  },
+
+  boba: {
+    id: "boba",
+    name: "ماتشا بوبا",
+    price: 24,
+    image: "photo/image copy 6.png"
+  },
+
+  berry: {
+    id: "berry",
+    name: "ماتشا توت",
+    price: 20,
+    image: "photo/image copy 7.png"
+  },
+
+  powder: {
+    id: "powder",
+    name: "ماتشا بودره",
+    price: 99,
+    image: "photo/image copy 8.png"
+  },
+
+  vanillamatchacombo: {
+    id: "vanillamatchacombo",
+    name: "كومبو ماتشا فانيلا",
+    price: 24,
+    image: "photo/image copy 27.png"
+  },
+
+  classicmatchacombo: {
+    id: "classicmatchacombo",
+    name: "كومبو ماتشا كلاسيك",
+    price: 24,
+    image: "photo/image copy 28.png"
+  }
+
+};
+
+/* =====================================
+   GET PRODUCT FROM URL
+===================================== */
+
+const params = new URLSearchParams(window.location.search);
+
+const selectedId = params.get("id") || "boba";
+
+const currentProduct = products[selectedId] || products.boba;
+
+const basePrice = currentProduct.price;
+const productId = currentProduct.id;
+const productName = currentProduct.name;
+const productImage = currentProduct.image;
+
+const isPowderProduct = productId === "powder";
+
+const isComboProduct = [
+  "vanillamatchacombo",
+  "classicmatchacombo"
+].includes(productId);
+
+/* التحديد الخاص بالبودرة فقط */
+
+document.body.classList.toggle(
+  "powder-product-page",
+  isPowderProduct
+);
+
+/* التحديد الخاص بالكومبو فقط */
+
+document.body.classList.toggle(
+  "combo-product-page",
+  isComboProduct
+);
+
+/* =====================================
+   UPDATE PAGE
+===================================== */
+
+document.getElementById("productImage").src = productImage;
+document.getElementById("productName").textContent = productName;
+document.getElementById("productPrice").textContent = basePrice + " ريال";
+document.getElementById("productImage").alt = productName;
+document.getElementById("breadcrumbProduct").textContent = productName;
+
+document.title = "RU MATCHA — " + productName;
+
+/* =====================================
+   PRODUCT ELEMENTS
+===================================== */
+
+const foamOptions = document.querySelectorAll(".foam-option");
+const syrup = document.getElementById("vanillaSyrup");
+const doubleShot = document.getElementById("doubleShot");
+const totalPrice = document.getElementById("totalPrice");
+const quantityValue = document.getElementById("quantityValue");
+const cartMessage = document.getElementById("cartMessage");
+
+let quantity = 1;
+
+/* =====================================
+   CALCULATE PRICE
+===================================== */
+
+function calculateUnitPrice() {
+
+  let total = basePrice;
+
+  /* البودرة والكومبو لا تحتوي على إضافات */
+
+  if (!isPowderProduct && !isComboProduct) {
+
+    const selectedFoam = document.querySelector(".foam-option:checked");
+
+    if (selectedFoam) {
+      total += Number(selectedFoam.dataset.price);
+    }
+
+    if (syrup.checked) {
+      total += Number(syrup.dataset.price);
+    }
+
+    if (doubleShot.checked) {
+      total += Number(doubleShot.dataset.price);
+    }
+
+  }
+
+  return total;
+
+}
+
+/* UPDATE TOTAL */
+
+function updateTotal() {
+  totalPrice.textContent = calculateUnitPrice() * quantity;
+}
+
+/* FOAM SELECTION */
+
+foamOptions.forEach(option => {
+
+  option.addEventListener("click", function() {
+
+    if (isPowderProduct || isComboProduct) return;
+
+    if (this.dataset.selected === "true") {
+
+      this.checked = false;
+      this.dataset.selected = "false";
+
+    } else {
+
+      foamOptions.forEach(item => {
+        item.dataset.selected = "false";
+      });
+
+      this.dataset.selected = "true";
+
+    }
+
+    updateTotal();
+
+  });
+
+});
+
+/* OTHER ADDITIONS */
+
+syrup.addEventListener("change", function() {
+
+  if (isPowderProduct || isComboProduct) {
+    this.checked = false;
+    return;
+  }
+
+  updateTotal();
+
+});
+
+doubleShot.addEventListener("change", function() {
+
+  if (isPowderProduct || isComboProduct) {
+    this.checked = false;
+    return;
+  }
+
+  updateTotal();
+
+});
+
+/* =====================================
+   QUANTITY
+===================================== */
+
+document.getElementById("increaseQty").addEventListener("click", () => {
+
+  quantity++;
+  quantityValue.textContent = quantity;
+  updateTotal();
+
+});
+
+document.getElementById("decreaseQty").addEventListener("click", () => {
+
+  if (quantity > 1) {
+    quantity--;
+    quantityValue.textContent = quantity;
+    updateTotal();
+  }
+
+});
+
+/* =====================================
+   SUCCESS TOAST
+===================================== */
+
+let toastTimer = null;
+
+function showToast() {
+
+  let toast = document.getElementById("successToast");
+
+  if (!toast) {
+
+    toast = document.createElement("div");
+
+    toast.id = "successToast";
+    toast.className = "success-toast";
+
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+
+    toast.innerHTML = `
+      <span class="success-toast-icon">✓</span>
+      <span class="success-toast-text">تمت إضافة المنتج بنجاح</span>
+    `;
+
+    document.body.appendChild(toast);
+
+  }
+
+  clearTimeout(toastTimer);
+
+  toast.classList.remove("show");
+
+  void toast.offsetWidth;
+
+  toast.classList.add("show");
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3000);
+
+}
+
+/* =====================================
+   SAVE PRODUCT TO CART
+===================================== */
+
+document.getElementById("addToCart").addEventListener("click", () => {
+
+  const selectedFoam = (isPowderProduct || isComboProduct)
+    ? null
+    : document.querySelector(".foam-option:checked");
+
+  const item = {
+
+    id: productId,
+    productId: productId,
+    name: productName,
+    ar: productName,
+    image: productImage,
+    basePrice: basePrice,
+    quantity: quantity,
+    unitPrice: calculateUnitPrice(),
+
+    foam: selectedFoam
+      ? selectedFoam.value
+      : null,
+
+    foamImage: selectedFoam
+      ? selectedFoam.closest(".foam-row")
+          .querySelector("img").getAttribute("src")
+      : null,
+
+    syrup: (isPowderProduct || isComboProduct)
+      ? false
+      : syrup.checked,
+
+    syrupImage: (!isPowderProduct && !isComboProduct && syrup.checked)
+      ? syrup.closest(".extra-option")
+          .querySelector("img").getAttribute("src")
+      : null,
+
+    doubleShot: (isPowderProduct || isComboProduct)
+      ? false
+      : doubleShot.checked,
+
+    doubleShotImage: (!isPowderProduct && !isComboProduct && doubleShot.checked)
+      ? doubleShot.closest(".extra-option")
+          .querySelector("img").getAttribute("src")
+      : null
+
+  };
+
+  try {
+
+    let cart = JSON.parse(
+      localStorage.getItem("ruMatchaCart") || "[]"
+    );
+
+    if (!Array.isArray(cart)) {
+      cart = [];
+    }
+
+    cart.push(item);
+
+    localStorage.setItem(
+      "ruMatchaCart",
+      JSON.stringify(cart)
+    );
+
+    cartMessage.textContent = "";
+
+    showToast();
+
+  } catch (error) {
+
+    console.error(error);
+
+    cartMessage.textContent =
+      "تعذر حفظ المنتج، حاولي مرة أخرى";
+
+  }
+
+});
+
+/* INITIAL TOTAL */
+
+updateTotal();
+
+/* =====================================
+   SUPABASE REVIEWS
+===================================== */
+
+const REVIEWS_SUPABASE_URL =
+  "https://lajkkqedshzuhjqperua.supabase.co";
+
+const REVIEWS_SUPABASE_KEY =
+  "sb_publishable_lMYsTLO0WU-hVIHPno3N8g_qOHSwwq9";
+
+const reviewsSupabase = window.supabase.createClient(
+  REVIEWS_SUPABASE_URL,
+  REVIEWS_SUPABASE_KEY
+);
+
+/* =====================================
+   REVIEW ELEMENTS
+===================================== */
+
+const reviewsList = document.getElementById("reviewsList");
+const reviewsEmpty = document.getElementById("reviewsEmpty");
+const reviewsSummary = document.querySelector(".reviews-summary");
+const averageRating = document.getElementById("averageRating");
+const averageStars = document.getElementById("averageStars");
+const reviewsCount = document.getElementById("reviewsCount");
+
+const reviewModal = document.getElementById("reviewModal");
+const openReviewModal = document.getElementById("openReviewModal");
+const closeReviewModal = document.getElementById("closeReviewModal");
+const reviewForm = document.getElementById("reviewForm");
+const reviewName = document.getElementById("reviewName");
+const reviewComment = document.getElementById("reviewComment");
+const reviewFormMessage = document.getElementById("reviewFormMessage");
+const submitReview = document.getElementById("submitReview");
+
+const reviewImage = document.getElementById("reviewImage");
+const reviewImagePreviewWrap = document.getElementById("reviewImagePreviewWrap");
+const reviewImagePreview = document.getElementById("reviewImagePreview");
+const removeReviewImage = document.getElementById("removeReviewImage");
+
+const reviewStarChoices = document.querySelectorAll(".review-star-choice");
+
+let selectedReviewRating = 0;
+let reviewImagePreviewURL = null;
+
+/* =====================================
+   IMAGE PREVIEW
+===================================== */
+
+reviewImage.addEventListener("change", function() {
+
+  const file = this.files[0];
+
+  reviewFormMessage.textContent = "";
+
+  if (!file) {
+    clearReviewImage();
+    return;
+  }
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+
+    this.value = "";
+    clearReviewImage();
+
+    reviewFormMessage.textContent =
+      "اختاري صورة بصيغة JPG أو PNG أو WEBP.";
+
+    return;
+
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+
+    this.value = "";
+    clearReviewImage();
+
+    reviewFormMessage.textContent =
+      "حجم الصورة يجب ألا يتجاوز 5MB.";
+
+    return;
+
+  }
+
+  clearReviewImage(false);
+
+  reviewImagePreviewURL = URL.createObjectURL(file);
+
+  reviewImagePreview.src = reviewImagePreviewURL;
+
+  reviewImagePreviewWrap.hidden = false;
+
+});
+
+/* REMOVE IMAGE */
+
+function clearReviewImage(clearInput = true) {
+
+  if (reviewImagePreviewURL) {
+    URL.revokeObjectURL(reviewImagePreviewURL);
+    reviewImagePreviewURL = null;
+  }
+
+  reviewImagePreview.src = "";
+  reviewImagePreviewWrap.hidden = true;
+
+  if (clearInput) {
+    reviewImage.value = "";
+  }
+
+}
+
+removeReviewImage.addEventListener("click", () => {
+
+  clearReviewImage();
+  reviewFormMessage.textContent = "";
+
+});
+
+/* =====================================
+   RELATIVE TIME
+===================================== */
+
+function formatReviewTime(dateValue) {
+
+  const date = new Date(dateValue).getTime();
+
+  if (!Number.isFinite(date)) {
+    return "";
+  }
+
+  const seconds = Math.max(
+    0,
+    Math.floor((Date.now() - date) / 1000)
+  );
+
+  if (seconds < 60) {
+    return "الآن";
+  }
+
+  function arabicTime(count, singular, dual, plural, many) {
+
+    if (count === 1) {
+      return "منذ " + singular;
+    }
+
+    if (count === 2) {
+      return "منذ " + dual;
+    }
+
+    if (count >= 3 && count <= 10) {
+      return "منذ " + count + " " + plural;
+    }
+
+    return "منذ " + count + " " + many;
+
+  }
+
+  const minutes = Math.floor(seconds / 60);
+
+  if (minutes < 60) {
+    return arabicTime(minutes, "دقيقة", "دقيقتين", "دقائق", "دقيقة");
+  }
+
+  const hours = Math.floor(minutes / 60);
+
+  if (hours < 24) {
+    return arabicTime(hours, "ساعة", "ساعتين", "ساعات", "ساعة");
+  }
+
+  const days = Math.floor(hours / 24);
+
+  if (days < 7) {
+    return arabicTime(days, "يوم", "يومين", "أيام", "يوم");
+  }
+
+  const weeks = Math.floor(days / 7);
+
+  if (weeks < 5) {
+    return arabicTime(weeks, "أسبوع", "أسبوعين", "أسابيع", "أسبوع");
+  }
+
+  const months = Math.floor(days / 30);
+
+  if (months < 12) {
+    return arabicTime(months, "شهر", "شهرين", "أشهر", "شهر");
+  }
+
+  const years = Math.floor(days / 365);
+
+  return arabicTime(years, "سنة", "سنتين", "سنوات", "سنة");
+
+}
+
+/* =====================================
+   CREATE REVIEW CARD
+===================================== */
+
+function createReviewCard(review) {
+
+  const card = document.createElement("div");
+  card.className = "review-card";
+
+  const avatar = document.createElement("div");
+  avatar.className = "review-avatar";
+
+  const customerName = String(review.customer_name || "عميلة");
+
+  avatar.textContent = [...customerName.trim()][0] || "ر";
+
+  const content = document.createElement("div");
+  content.className = "review-content";
+
+  const stars = document.createElement("div");
+  stars.className = "review-stars";
+
+  const rating = Math.max(
+    1,
+    Math.min(5, Number(review.rating))
+  );
+
+  stars.textContent =
+    "★".repeat(rating) +
+    "☆".repeat(5 - rating);
+
+  const meta = document.createElement("div");
+  meta.className = "review-meta";
+
+  const name = document.createElement("span");
+  name.className = "review-name";
+  name.textContent = customerName;
+
+  const date = document.createElement("span");
+  date.className = "review-date";
+  date.textContent = formatReviewTime(review.created_at);
+
+  meta.appendChild(name);
+  meta.appendChild(date);
+
+  const comment = document.createElement("p");
+  comment.className = "review-text";
+  comment.textContent = String(review.comment || "");
+
+  content.appendChild(stars);
+  content.appendChild(meta);
+  content.appendChild(comment);
+
+  /* عرض صورة العميل داخل نفس التعليق */
+
+  if (review.image_url) {
+
+    const reviewImageElement = document.createElement("img");
+
+    reviewImageElement.className = "review-attached-image";
+    reviewImageElement.src = review.image_url;
+    reviewImageElement.alt = "صورة مرفقة بالتقييم";
+    reviewImageElement.loading = "lazy";
+
+    reviewImageElement.onerror = function() {
+      this.remove();
+    };
+
+    content.appendChild(reviewImageElement);
+
+  }
+
+  card.appendChild(avatar);
+  card.appendChild(content);
+
+  return card;
+
+}
+
+/* =====================================
+   LOAD CURRENT PRODUCT REVIEWS
+===================================== */
+
+async function loadReviews() {
+
+  try {
+
+    const { data, error } = await reviewsSupabase
+      .from("reviews")
+      .select("id, product_id, customer_name, rating, comment, image_url, created_at")
+      .eq("product_id", productId)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      throw error;
+    }
+
+    const reviews = data || [];
+    const total = reviews.length;
+
+    reviewsSummary.classList.toggle(
+      "no-reviews",
+      total === 0
+    );
+
+    const reviewWord = total === 1
+      ? "تقييم"
+      : "تقييمات";
+
+    reviewsCount.textContent =
+      `بناءً على (${total} ${reviewWord})`;
+
+    let average = 0;
+
+    if (total > 0) {
+
+      const sum = reviews.reduce((result, review) => {
+        return result + Number(review.rating);
+      }, 0);
+
+      average = sum / total;
+
+    }
+
+    averageRating.textContent = average.toFixed(1);
+    averageStars.textContent = "★★★★★";
+
+    [5, 4, 3, 2, 1].forEach(star => {
+
+      const row = document.querySelector(
+        `[data-rating-row="${star}"]`
+      );
+
+      if (!row) return;
+
+      const count = reviews.filter(review => {
+        return Number(review.rating) === star;
+      }).length;
+
+      const countElement = row.querySelector(".rating-count");
+      const fillElement = row.querySelector(".rating-fill");
+
+      countElement.textContent = count;
+
+      const percentage = total > 0
+        ? (count / total) * 100
+        : 0;
+
+      fillElement.style.width = percentage + "%";
+
+    });
+
+    reviewsList.querySelectorAll(".review-card").forEach(card => {
+      card.remove();
+    });
+
+    if (total === 0) {
+
+      reviewsEmpty.hidden = false;
+      reviewsEmpty.textContent = "لم يتم التقييم بعد";
+
+      return;
+
+    }
+
+    reviewsEmpty.hidden = true;
+
+    reviews.forEach(review => {
+      reviewsList.appendChild(createReviewCard(review));
+    });
+
+  } catch (error) {
+
+    console.error("Reviews loading error:", error);
+
+    reviewsSummary.classList.add("no-reviews");
+
+    reviewsEmpty.hidden = false;
+
+    reviewsEmpty.textContent =
+      "تعذر تحميل التقييمات حاليًا";
+
+  }
+
+}
+
+/* =====================================
+   OPEN AND CLOSE MODAL
+===================================== */
+
+function showReviewModal() {
+
+  reviewFormMessage.textContent = "";
+
+  reviewModal.classList.add("show");
+  reviewModal.setAttribute("aria-hidden", "false");
+
+}
+
+function hideReviewModal() {
+
+  reviewModal.classList.remove("show");
+  reviewModal.setAttribute("aria-hidden", "true");
+
+}
+
+openReviewModal.addEventListener("click", showReviewModal);
+
+closeReviewModal.addEventListener("click", hideReviewModal);
+
+reviewModal.addEventListener("click", function(event) {
+
+  if (event.target === reviewModal) {
+    hideReviewModal();
+  }
+
+});
+
+document.addEventListener("keydown", function(event) {
+
+  if (
+    event.key === "Escape" &&
+    reviewModal.classList.contains("show")
+  ) {
+    hideReviewModal();
+  }
+
+});
+
+/* =====================================
+   STAR PICKER
+===================================== */
+
+reviewStarChoices.forEach(button => {
+
+  button.addEventListener("click", function() {
+
+    selectedReviewRating = Number(this.dataset.rating);
+
+    reviewStarChoices.forEach(starButton => {
+
+      const starValue = Number(starButton.dataset.rating);
+
+      const active = starValue <= selectedReviewRating;
+
+      starButton.classList.toggle("active", active);
+      starButton.textContent = active ? "★" : "☆";
+
+      starButton.setAttribute(
+        "aria-pressed",
+        String(starValue === selectedReviewRating)
+      );
+
+    });
+
+    reviewFormMessage.textContent = "";
+
+  });
+
+});
+
+/* RESET STARS */
+
+function resetReviewStars() {
+
+  selectedReviewRating = 0;
+
+  reviewStarChoices.forEach(button => {
+
+    button.classList.remove("active");
+    button.textContent = "☆";
+    button.setAttribute("aria-pressed", "false");
+
+  });
+
+}
+
+/* =====================================
+   UPLOAD REVIEW IMAGE
+===================================== */
+
+async function uploadReviewImage(file) {
+
+  if (!file) {
+    return null;
+  }
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+    throw new Error("نوع الصورة غير مدعوم. اختاري JPG أو PNG أو WEBP.");
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error("حجم الصورة يجب ألا يتجاوز 5MB.");
+  }
+
+  const extensionMap = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp"
+  };
+
+  const extension = extensionMap[file.type];
+
+  const uniqueId = crypto.randomUUID
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+  const imagePath =
+    `${productId}/${uniqueId}.${extension}`;
+
+  const { error: uploadError } = await reviewsSupabase
+    .storage
+    .from("review-images")
+    .upload(imagePath, file, {
+      contentType: file.type,
+      upsert: false
+    });
+
+  if (uploadError) {
+    throw uploadError;
+  }
+
+  const { data } = reviewsSupabase
+    .storage
+    .from("review-images")
+    .getPublicUrl(imagePath);
+
+  return data.publicUrl;
+
+}
+
+/* =====================================
+   SUBMIT REVIEW
+===================================== */
+
+reviewForm.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const name = reviewName.value.trim();
+  const comment = reviewComment.value.trim();
+  const imageFile = reviewImage.files[0] || null;
+
+  if (name.length < 2) {
+
+    reviewFormMessage.textContent =
+      "اكتبي اسمًا مكوّنًا من حرفين على الأقل.";
+
+    return;
+
+  }
+
+  if (selectedReviewRating < 1 || selectedReviewRating > 5) {
+
+    reviewFormMessage.textContent =
+      "اختاري عدد النجوم أولًا.";
+
+    return;
+
+  }
+
+  if (comment.length < 2) {
+
+    reviewFormMessage.textContent =
+      "اكتبي تعليقًا قصيرًا على الأقل.";
+
+    return;
+
+  }
+
+  if (imageFile) {
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ];
+
+    if (!allowedTypes.includes(imageFile.type)) {
+
+      reviewFormMessage.textContent =
+        "اختاري صورة بصيغة JPG أو PNG أو WEBP.";
+
+      return;
+
+    }
+
+    if (imageFile.size > 5 * 1024 * 1024) {
+
+      reviewFormMessage.textContent =
+        "حجم الصورة يجب ألا يتجاوز 5MB.";
+
+      return;
+
+    }
+
+  }
+
+  submitReview.disabled = true;
+  submitReview.textContent = "جارٍ إرسال التقييم...";
+  reviewFormMessage.textContent = "";
+
+  try {
+
+    let imageUrl = null;
+
+    if (imageFile) {
+      imageUrl = await uploadReviewImage(imageFile);
+    }
+
+    const { error } = await reviewsSupabase
+      .from("reviews")
+      .insert({
+        product_id: productId,
+        customer_name: name,
+        rating: selectedReviewRating,
+        comment: comment,
+        image_url: imageUrl
+      });
+
+    if (error) {
+      throw error;
+    }
+
+    await loadReviews();
+
+    reviewForm.reset();
+    resetReviewStars();
+    clearReviewImage();
+
+    reviewFormMessage.textContent =
+      "تم إرسال تقييمك بنجاح، شكرًا لك 💚";
+
+    setTimeout(() => {
+      hideReviewModal();
+      reviewFormMessage.textContent = "";
+    }, 1200);
+
+  } catch (error) {
+
+    console.error("Review submission error:", error);
+
+    reviewFormMessage.textContent =
+      error.message ||
+      "تعذر إرسال التقييم. تأكدي من إعداد جدول التقييمات والتخزين ثم حاولي مرة أخرى.";
+
+  } finally {
+
+    submitReview.disabled = false;
+    submitReview.textContent = "إرسال التقييم";
+
+  }
+
+});
+
+/* =====================================
+   LOAD REVIEWS
+===================================== */
+
+loadReviews();
+
+</script>
+
+</body>
+</html>
